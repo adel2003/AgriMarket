@@ -1,0 +1,143 @@
+{
+  "producerProfile": {
+    "name": "Carlos Rodríguez",
+    "code": "P1",
+    "farm": "Finca La Esperanza",
+    "origin": "Subachoque, Cundinamarca",
+    "phone": "310 482 1900",
+    "crops": "Frutas y Hortalizas Orgánicas"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Tomate Chonto Orgánico de Finca",
+      "category": "Hortalizas",
+      "price": 4200,
+      "unit": "Kg",
+      "stock": "45 Kg",
+      "available": true,
+      "producer": "Carlos Rodríguez (P1)",
+      "farm": "Finca La Esperanza",
+      "origin": "Subachoque, Cundinamarca",
+      "phone": "310 482 1900",
+      "emoji": "🍅",
+      "bg": "#D8F3DC",
+      "desc": "Cosechado en la mañana, cultivado sin químicos sintéticos y seleccionado manualmente."
+    },
+    {
+      "id": 2,
+      "name": "Café Especial de Altura en Grano o Molido",
+      "category": "Café y Derivados",
+      "price": 18500,
+      "unit": "Lb",
+      "stock": "25 Lb",
+      "available": true,
+      "producer": "Luis Herrera (P5)",
+      "farm": "Hacienda El Cafetal",
+      "origin": "Fusagasugá, Cundinamarca",
+      "phone": "311 640 2218",
+      "emoji": "☕",
+      "bg": "#FEF3C7",
+      "desc": "Café arábigo de origen único, tostión media con notas dulces a panela y cacao."
+    },
+    {
+      "id": 3,
+      "name": "Papa Sabanera Lavada Seleccionada",
+      "category": "Tubérculos",
+      "price": 3100,
+      "unit": "Kg",
+      "stock": "120 Kg",
+      "available": true,
+      "producer": "Roberto Sánchez (P7)",
+      "farm": "Parcela San Isidro",
+      "origin": "Villapinzón, Cundinamarca",
+      "phone": "314 789 3301",
+      "emoji": "🥔",
+      "bg": "#F3E8FF",
+      "desc": "Papa fresca de páramo bajo, ideal para hogares y preparación tradicional."
+    },
+    {
+      "id": 4,
+      "name": "Fresa Orgánica Certificada",
+      "category": "Frutas",
+      "price": 7500,
+      "unit": "Kg",
+      "stock": "30 Kg",
+      "available": true,
+      "producer": "Ana Torres (P4)",
+      "farm": "BioHuerta Sabana",
+      "origin": "Guasca, Cundinamarca",
+      "phone": "318 902 1145",
+      "emoji": "🍓",
+      "bg": "#FEE2E2",
+      "desc": "Fresas dulces libres de agrotóxicos, empacadas el mismo día de recolección."
+    },
+    {
+      "id": 5,
+      "name": "Manojo de Hierbas Aromáticas Frescas",
+      "category": "Hierbas Aromáticas",
+      "price": 2500,
+      "unit": "Manojo",
+      "stock": "40 Manojos",
+      "available": true,
+      "producer": "Diana Rojas (P6)",
+      "farm": "Huerta El Aroma",
+      "origin": "Tenjo, Cundinamarca",
+      "phone": "315 334 9087",
+      "emoji": "🌿",
+      "bg": "#DCFCE7",
+      "desc": "Hierbabuena, cidrón, limonaria y romero recién cortados bajo pedido."
+    },
+    {
+      "id": 6,
+      "name": "Mora de Castilla Seleccionada",
+      "category": "Frutas",
+      "price": 5800,
+      "unit": "Kg",
+      "stock": "0 Kg (Cosecha en 3 días)",
+      "available": false,
+      "producer": "María Gómez (P2)",
+      "farm": "Finca Los Arrayanes",
+      "origin": "Silvania, Cundinamarca",
+      "phone": "312 558 7712",
+      "emoji": "🫐",
+      "bg": "#E0E7FF",
+      "desc": "Fruta fresca para jugos y mermeladas artesanales."
+    }
+  ],
+  "requests": [
+    {
+      "id": "SOL-104",
+      "buyer": "Laura Martínez (C1)",
+      "productName": "Tomate Chonto Orgánico de Finca",
+      "qty": "10 Kg",
+      "totalCop": 42000,
+      "phone": "310 555 0192",
+      "notes": "Pasaré a recoger el sábado en la mañana.",
+      "status": "Pendiente",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "id": "SOL-103",
+      "buyer": "Andrés Pérez (C2)",
+      "productName": "Papa Sabanera Lavada Seleccionada",
+      "qty": "25 Kg",
+      "totalCop": 77500,
+      "phone": "315 882 4410",
+      "notes": "Solicito confirmar disponibilidad para mañana.",
+      "status": "Atendida",
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "SOL-102",
+      "buyer": "Natalia López (C5)",
+      "productName": "Fresa Orgánica Certificada",
+      "qty": "10 Kg",
+      "totalCop": 75000,
+      "phone": "319 401 6620",
+      "notes": "Interesada en conocer certificación orgánica.",
+      "status": "Pendiente",
+      "createdAt": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriMarket MVP — Plataforma de Productos Agrícolas Locales</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="top-banner" role="region" aria-label="Estado de la sesión y persistencia">
+    <div><strong>AgriMarket MVP Funcional</strong> — Corporación Universitaria Iberoamericana • Jhonatan Fernando Martínez</div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <span class="top-banner-badge" id="activeRoleBadge">Rol Activo: Consumidora (Laura Martínez)</span>
+      <button type="button" id="resetDemoBtn" class="nav-btn" style="padding:3px 10px; font-size:0.78rem;">↺ Restaurar Datos</button>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Inicio de AgriMarket">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <span>AgriMarket</span>
+      </button>
+      <nav class="nav-tabs" aria-label="Módulos principales del MVP">
+        <button type="button" class="nav-btn active" data-target="view-catalog">1. Catálogo (RF-07, RF-08)</button>
+        <button type="button" class="nav-btn" data-target="view-detail">2. Detalle y Solicitud (RF-09 a RF-12)</button>
+        <button type="button" class="nav-btn" data-target="view-producer">3. Panel Productor (RF-03 a RF-06)</button>
+        <button type="button" class="nav-btn" data-target="view-requests">4. Solicitudes / Reportes (RF-13, RF-14)</button>
+        <button type="button" class="nav-btn" data-target="view-auth">5. Login y Registro (RF-01, RF-02)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MÓDULO 1: CATÁLOGO -->
+    <section id="view-catalog" class="view-section active" aria-labelledby="heading-catalog">
+      <div class="section-header">
+        <div>
+          <h1 id="heading-catalog" class="section-title">Catálogo de Productos Agrícolas Locales</h1>
+          <p class="section-subtitle">Compra directa a pequeños productores sin intermediarios (HU-06, HU-07).</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label for="searchInput" style="font-weight:700; font-size:0.9rem;">Buscar:</label>
+          <input type="search" id="searchInput" class="form-control" style="width:230px;" placeholder="Tomate, Café, Subachoque...">
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="onlyAvailableCheck" checked> Solo disponibles
+          </label>
+        </div>
+      </div>
+
+      <div class="category-bar" role="group" aria-label="Categorías de productos">
+        <button type="button" class="cat-chip active" data-cat="Todas">Todas</button>
+        <button type="button" class="cat-chip" data-cat="Hortalizas">🥬 Hortalizas</button>
+        <button type="button" class="cat-chip" data-cat="Frutas">🍓 Frutas</button>
+        <button type="button" class="cat-chip" data-cat="Tubérculos">🥔 Tubérculos</button>
+        <button type="button" class="cat-chip" data-cat="Café y Derivados">☕ Café y Derivados</button>
+        <button type="button" class="cat-chip" data-cat="Hierbas Aromáticas">🌿 Hierbas Aromáticas</button>
+      </div>
+      <div id="catalogGrid" class="grid-cards" aria-live="polite"></div>
+    </section>
+
+    <!-- MÓDULO 2: DETALLE Y SOLICITUD -->
+    <section id="view-detail" class="view-section" aria-labelledby="heading-detail">
+      <div class="section-header">
+        <div>
+          <button type="button" class="btn btn-outline btn-sm" id="backToCatalogBtn" style="margin-bottom:8px;">← Volver al Catálogo</button>
+          <h1 id="heading-detail" class="section-title">Ficha de Producto y Solicitud de Compra</h1>
+          <p class="section-subtitle">Datos del productor y solicitud simplificada de 3 campos (RF-09 a RF-12).</p>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <div>
+            <div id="detailBanner" class="product-thumb" style="height:180px;">
+              <div class="product-emoji" id="detailEmoji">🍅</div>
+              <span class="product-origin-tag" id="detailOriginTag">Subachoque, Cundinamarca</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-category" id="detailCatBadge">Hortalizas</span>
+              <span class="badge badge-available" id="detailAvailBadge">● Disponible</span>
+            </div>
+            <h2 id="detailName" style="margin:12px 0 4px; color:var(--color-primary);"></h2>
+            <div class="price-highlight" id="detailPrice"></div>
+            <p id="detailDesc" style="color:var(--color-text-muted); margin-bottom:16px;"></p>
+          </div>
+          <div style="background:var(--color-surface-alt); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--color-border);">
+            <h3 style="margin:0 0 6px; font-size:1rem; color:var(--color-primary);">Productor Agrícola Verificado</h3>
+            <p style="margin:0 0 4px; font-size:0.9rem;"><strong>Productor:</strong> <span id="detailProducerName"></span></p>
+            <p style="margin:0 0 4px; font-size:0.9rem;"><strong>Finca:</strong> <span id="detailFarmName"></span></p>
+            <p style="margin:0; font-size:0.9rem;"><strong>Contacto:</strong> <span id="detailPhone"></span></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h2 style="margin:0 0 6px; color:var(--color-primary);">Generar Solicitud de Compra (HU-08)</h2>
+            <p style="margin:0 0 14px; font-size:0.9rem; color:var(--color-text-muted);">Los campos con <span class="req-star">*</span> son obligatorios.</p>
+            <form id="purchaseRequestForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="reqBuyerName">Tu Nombre Completo <span class="req-star">*</span></label>
+                <input type="text" id="reqBuyerName" class="form-control" value="Laura Martínez" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reqBuyerPhone">Teléfono o WhatsApp <span class="req-star">*</span></label>
+                <input type="tel" id="reqBuyerPhone" class="form-control" value="310 555 0192" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reqQuantity">Cantidad Solicitada <span class="req-star">*</span></label>
+                <input type="number" id="reqQuantity" class="form-control" value="10" min="1" max="500" required>
+                <div class="form-help" id="reqTotalEstimate"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reqNotes">Nota o Acuerdo de Entrega (Opcional)</label>
+                <textarea id="reqNotes" class="form-control" rows="2">Pasaré a recoger el sábado en la mañana.</textarea>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width:100%;" id="submitRequestBtn">✓ Confirmar y Enviar Solicitud</button>
+            </form>
+          </div>
+          <div id="requestSuccessBox" style="display:none; margin-top:16px; padding:14px; border-radius:var(--radius-sm); background:var(--color-success-bg); color:var(--color-success); border:1px solid #86EFAC;">
+            <strong>✓ ¡Solicitud Registrada y Persistida! (RF-12)</strong>
+            <p style="margin:6px 0 0; font-size:0.9rem;" id="requestSuccessText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: PANEL DEL PRODUCTOR -->
+    <section id="view-producer" class="view-section" aria-labelledby="heading-producer">
+      <div class="section-header">
+        <div>
+          <h1 id="heading-producer" class="section-title">Panel del Productor — Cultivos, Perfil y Stock en 1 Clic</h1>
+          <p class="section-subtitle">Gestión sencilla para productores con alfabetización digital básica (RF-03 a RF-06, RF-15).</p>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <div>
+            <h2 style="margin:0 0 8px; color:var(--color-primary);">Publicar Nuevo Producto (RF-04)</h2>
+            <form id="publishProductForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="pubName">Nombre del Producto <span class="req-star">*</span></label>
+                <input type="text" id="pubName" class="form-control" placeholder="Ej. Zanahoria Sabanera Fresca" required>
+              </div>
+              <div class="grid-2col" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="pubCategory">Categoría <span class="req-star">*</span></label>
+                  <select id="pubCategory" class="form-control">
+                    <option value="Hortalizas">Hortalizas</option>
+                    <option value="Frutas">Frutas</option>
+                    <option value="Tubérculos">Tubérculos</option>
+                    <option value="Café y Derivados">Café y Derivados</option>
+                    <option value="Hierbas Aromáticas">Hierbas Aromáticas</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pubPrice">Precio por Kg (COP) <span class="req-star">*</span></label>
+                  <input type="number" id="pubPrice" class="form-control" placeholder="Ej. 3800" min="500" required>
+                </div>
+              </div>
+              <div class="grid-2col" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="pubStock">Cantidad Disponible <span class="req-star">*</span></label>
+                  <input type="text" id="pubStock" class="form-control" placeholder="Ej. 60 Kg" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pubOrigin">Municipio de Origen <span class="req-star">*</span></label>
+                  <input type="text" id="pubOrigin" class="form-control" value="Subachoque, Cundinamarca" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pubDesc">Descripción Corta <span class="req-star">*</span></label>
+                <textarea id="pubDesc" class="form-control" rows="2" placeholder="Producto fresco recién cosechado." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">+ Publicar Producto en AgriMarket</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h2 style="margin:0 0 8px; color:var(--color-primary);">Editar Perfil Básico del Productor (RF-03)</h2>
+            <form id="producerProfileForm" style="margin-bottom:20px; background:var(--color-surface-alt); padding:14px; border-radius:var(--radius-sm);">
+              <div class="grid-2col" style="gap:10px;">
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label class="form-label" for="profNameInput">Productor</label>
+                  <input type="text" id="profNameInput" class="form-control">
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label class="form-label" for="profFarmInput">Finca</label>
+                  <input type="text" id="profFarmInput" class="form-control">
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label class="form-label" for="profOriginInput">Municipio</label>
+                  <input type="text" id="profOriginInput" class="form-control">
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label class="form-label" for="profPhoneInput">Teléfono</label>
+                  <input type="text" id="profPhoneInput" class="form-control">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm">Guardar Cambios del Perfil</button>
+            </form>
+
+            <h3 style="margin:0 0 10px; color:var(--color-primary);">Actualizar Disponibilidad en 1 Clic (RF-06, RF-15)</h3>
+            <div id="producerInventoryList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4: SOLICITUDES Y REPORTES -->
+    <section id="view-requests" class="view-section" aria-labelledby="heading-requests">
+      <div class="section-header">
+        <div>
+          <h1 id="heading-requests" class="section-title">Reporte y Bandeja de Solicitudes Recibidas</h1>
+          <p class="section-subtitle">Indicadores en tiempo real y gestión de solicitudes de compradores (RF-13, RF-14, HU-09).</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="filterPendingReqBtn">Solo Pendientes</button>
+          <button type="button" class="btn btn-primary btn-sm" id="filterAllReqBtn">Ver Todas</button>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box"><div class="kpi-value" id="kpiTotalProducts">0</div><div class="kpi-label">Productos Registrados</div></div>
+        <div class="kpi-box"><div class="kpi-value" id="kpiActiveProducts">0</div><div class="kpi-label">Disponibles Hoy</div></div>
+        <div class="kpi-box"><div class="kpi-value" id="kpiTotalRequests">0</div><div class="kpi-label">Solicitudes Recibidas</div></div>
+        <div class="kpi-box"><div class="kpi-value" id="kpiEstimatedValue">$0</div><div class="kpi-label">Valor Estimado (COP)</div></div>
+      </div>
+
+      <div class="card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Comprador</th><th>Producto</th><th>Cantidad / Total</th><th>Contacto / Nota</th><th>Estado</th><th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: LOGIN Y REGISTRO -->
+    <section id="view-auth" class="view-section" aria-labelledby="heading-auth">
+      <div class="section-header">
+        <div>
+          <h1 id="heading-auth" class="section-title">Acceso y Registro Simplificado (RF-01, RF-02, RNF-06)</h1>
+          <p class="section-subtitle">Autenticación por rol y almacenamiento seguro de contraseñas con hash SHA-256.</p>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <h2 style="margin:0 0 12px; color:var(--color-primary);">Iniciar Sesión (HU-02)</h2>
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="loginRole">Perfil de Acceso <span class="req-star">*</span></label>
+              <select id="loginRole" class="form-control">
+                <option value="Consumidora">Consumidora — Laura Martínez</option>
+                <option value="Productor Agrícola">Productor Agrícola — Carlos Rodríguez</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginUser">Correo o Teléfono <span class="req-star">*</span></label>
+              <input type="text" id="loginUser" class="form-control" value="carlos.finca@agrimarket.co" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPass">Contraseña Segura <span class="req-star">*</span></label>
+              <input type="password" id="loginPass" class="form-control" value="AgriMarket2026" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Iniciar Sesión</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px; color:var(--color-primary);">Crear Cuenta en 1 Paso (HU-01)</h2>
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="regAccountType">Tipo de Cuenta <span class="req-star">*</span></label>
+              <select id="regAccountType" class="form-control">
+                <option value="Productor Agrícola">🚜 Soy Productor Agrícola</option>
+                <option value="Consumidor">🧺 Soy Consumidor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regFullName">Nombre Completo <span class="req-star">*</span></label>
+              <input type="text" id="regFullName" class="form-control" placeholder="Ej. María Gómez" required>
+            </div>
+            <div class="grid-2col" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="regPhone">Teléfono / WhatsApp <span class="req-star">*</span></label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="Ej. 312 456 7890" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regLocation">Municipio <span class="req-star">*</span></label>
+                <input type="text" id="regLocation" class="form-control" placeholder="Ej. Chía / Bogotá" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Contraseña <span class="req-star">*</span></label>
+              <input type="password" id="regPassword" class="form-control" placeholder="Mínimo 6 caracteres" required>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%;">Registrar Cuenta</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    AgriMarket MVP • Ingeniería de Software — Corporación Universitaria Iberoamericana • <span id="storageModeLabel">Conectando capa de persistencia...</span>
+  </footer>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
