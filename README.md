@@ -23,11 +23,3 @@ agrimarket-mvp/
 ├── supabase_setup.sql  # Script SQL para crear la tabla y políticas RLS en Supabase
 ├── .gitignore
 └── README.md
-```
-
-> **Respaldo automático:** si `js/config.js` se deja vacío o no hay conexión, la aplicación funciona automáticamente con `localStorage` y `data/seed.json`.
-
-## Despliegue en GitHub Pages
-1. Sube el contenido de esta carpeta a la raíz de un repositorio público en GitHub (por ejemplo `agrimarket-mvp`).
-2. Ve a **Settings → Pages → Source: Deploy from a branch (`main` / `/root`)** y guarda.
-3. En 1 a 2 minutos tu MVP estará en línea en `https://<tu-usuario>.github.io/agrimarket-mvp/`.
