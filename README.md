@@ -25,13 +25,6 @@ agrimarket-mvp/
 └── README.md
 ```
 
-## Activar Base de Datos Permanente en la Nube (Supabase — Gratis)
-1. Crea una cuenta gratuita en [supabase.com](https://supabase.com) y genera un **New Project**.
-2. Abre **SQL Editor → New query**, pega el contenido de `supabase_setup.sql` y pulsa **Run**.
-3. Ve a **Project Settings → API** (o *Data API / API Keys*), copia tu **Project URL** y tu clave pública **`anon` / `publishable`**.
-4. Abre `js/config.js`, pega ambos valores en `url` y `anonKey`, y guarda el cambio en GitHub.
-5. Al abrir el sitio en GitHub Pages, el pie de página confirmará: *«Base de datos en la nube (Supabase PostgreSQL) conectada»*. Todos los productos, usuarios y solicitudes de prueba quedarán almacenados permanentemente y visibles desde cualquier dispositivo.
-
 > **Respaldo automático:** si `js/config.js` se deja vacío o no hay conexión, la aplicación funciona automáticamente con `localStorage` y `data/seed.json`.
 
 ## Despliegue en GitHub Pages
